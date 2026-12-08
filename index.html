@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        /* تم تعديل الرابط لـ https ليعمل بدون مشاكل على GitHub */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            min-height: 100dvh; /* لضبط الطول بدقة على متصفحات الموبايل */
+            background: #1f293a;
+            overflow: hidden;
+            padding: 15px;
+        }
+        .container {
+            position: relative;
+            width: 256px;
+            height: 256px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container span {
+            position: absolute;
+            left: 0;
+            width: 32px;
+            height: 6px;
+            background: #2c4766;
+            border-radius: 8px;
+            transform-origin: 128px;
+            transform: scale(2.2) rotate(calc(var(--i) * (360deg/50)));
+            animation: blink 3s linear infinite;
+            animation-delay: calc(var(--i) * (3s/50));
+        }
+        @keyframes blink {
+            0% {
+                background: #0ef;
+            }
+            25% {
+                background: #2c4766;
+            }
+        }
+        .login-box {
+            position: absolute;
+            width: 400px;
+            max-width: 90vw; /* يضمن عدم خروج الصندوق عن عرض أي شاشة */
+            z-index: 10;
+        }
+        form {
+            width: 100%;
+            padding: 0 50px;
+        }
+        h2 {
+            font-size: 2em;
+            color: #0ef;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .input-box {
+            position: relative;
+            margin: 25px 0;
+        }
+        input {
+            width: 100%;
+            height: 50px;
+            background: transparent;
+            border: 2px solid #2c4766;
+            outline: none;
+            border-radius: 40px;
+            font-size: 1em;
+            color: #fff;
+            padding: 0 20px;
+            transition: .5s ease;
+        }
+        input:focus, input.has-value {
+            border-color: #0ef;
+        }
+        label {
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            font-size: 1em;
+            color: #fff;
+            pointer-events: none;
+            transition: .5s ease;
+        }
+        input:focus~label, input.has-value~label {
+            top: 0px;
+            font-size: .8em;
+            background: #1f293a;
+            padding: 0 6px;
+            color: #0ef;
+        }
+        .error-msg {
+            color: #ff5252;
+            font-size: 0.75em;
+            text-align: right;
+            margin-top: 5px;
+            margin-right: 20px;
+            display: none;
+        }
+        .forgot-pass {
+            margin: -15px 0 10px;
+            text-align: center;
+        }
+        .forgot-pass a {
+            font-size: .85em;
+            color: #fff;
+            text-decoration: none;
+        }
+        .forgot-pass a:hover {
+            text-decoration: underline;
+        }
+        .btn {
+            width: 100%;
+            height: 45px;
+            background: #0ef;
+            border: none;
+            outline: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 1em;
+            color: #1f293a;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: #00bcd4;
+            box-shadow: 0 0 15px rgba(0, 238, 255, 0.5);
+        }
+        .sign-link {
+            margin: 20px 0 10px;
+            text-align: center;
+        }
+        .sign-link a {
+            font-size: 1em;
+            color: #0ef;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .sign-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================================
+           تجاوب الشاشات (Media Queries)
+           ========================================= */
+
+        /* 1. شاشات التابلت والهواتف الكبيرة (أقل من 600px) */
+        @media (max-width: 600px) {
+            .container span {
+                /* تصغير قطر الدائرة لتناسب عرض الهاتف */
+                transform: scale(1.65) rotate(calc(var(--i) * (360deg/50)));
+                width: 24px;
+                height: 5px;
+            }
+            .login-box {
+                width: 340px;
+            }
+            form {
+                padding: 0 30px;
+            }
+            h2 {
+                font-size: 1.7em;
+            }
+            .input-box {
+                margin: 20px 0;
+            }
+            input {
+                height: 45px;
+                font-size: 0.95em;
+            }
+        }
+
+        /* 2. الهواتف الصغيرة جداً (أقل من 400px مثل iPhone SE و Galaxy S) */
+        @media (max-width: 400px) {
+            .container span {
+                /* تصغير إضافي للدائرة حتى لا تخرج عن حواف الشاشة */
+                transform: scale(1.38) rotate(calc(var(--i) * (360deg/50)));
+                width: 20px;
+                height: 4px;
+            }
+            .login-box {
+                width: 290px;
+            }
+            form {
+                padding: 0 20px;
+            }
+            h2 {
+                font-size: 1.5em;
+                margin-bottom: 5px;
+            }
+            .input-box {
+                margin: 16px 0;
+            }
+            input {
+                height: 42px;
+                font-size: 0.9em;
+                padding: 0 15px;
+            }
+            label {
+                left: 15px;
+                font-size: 0.9em;
+            }
+            .btn {
+                height: 40px;
+                font-size: 0.95em;
+            }
+            .forgot-pass a, .sign-link a {
+                font-size: 0.8em;
+            }
+        }
+
+        /* 3. الشاشات الذكية الكبيرة (Smart TV / 4K أكبر من 1600px) */
+        @media (min-width: 1600px) {
+            .container {
+                transform: scale(1.3); /* تكبير التصميم بالكامل ليتناسب مع الشاشات الضخمة */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="circleContainer">
+        <div class="login-box">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="input-box">
+                    <input type="email" id="email" required>
+                    <label>Email</label>
+                    <div class="error-msg" id="emailError">الرجاء إدخال بريد إلكتروني صحيح</div>
+                </div>
+                <div class="input-box">
+                    <input type="password" id="password" required>
+                    <label>Password</label>
+                    <div class="error-msg" id="passwordError">كلمة المرور يجب ألا تقل عن 6 أحرف</div>
+                </div>
+                <div class="forgot-pass">
+                    <a href="#">Forgot Your Password?</a>
+                </div>
+                <button type="submit" class="btn">Login</button>
+                <div class="sign-link">
+                    <a href="#">Signup</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 1. توليد الـ spans الخلفية ديناميكياً بدلاً من زحمة كود الـ HTML
+        const container = document.getElementById('circleContainer');
+        const totalSpans = 50;
+        for (let i = 0; i < totalSpans; i++) {
+            const span = document.createElement('span');
+            span.style.setProperty('--i', i);
+            container.appendChild(span);
+        }
+
+        // 2. تفعيل الحفاظ على مكان الـ Label عند الكتابة (Floating Label Fix)
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('input', () => {
+                if (input.value.trim() !== '') {
+                    input.classList.add('has-value');
+                } else {
+                    input.classList.remove('has-value');
+                }
+            });
+        });
+
+        // 3. التحقق من صحة البيانات عند الضغط على زر تسجيل الدخول (Form Validation)
+        const form = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // منع الإرسال الافتراضي للفحص
+            let isValid = true;
+
+            // فحص الإيميل
+            if (!emailInput.value.includes('@') || !emailInput.value.includes('.')) {
+                emailError.style.display = 'block';
+                emailInput.style.borderColor = '#ff5252';
+                isValid = false;
+            } else {
+                emailError.style.display = 'none';
+                emailInput.style.borderColor = '#0ef';
+            }
+
+            // فحص الباسورد (أقل شيء 6 أحرف)
+            if (passwordInput.value.length < 6) {
+                passwordError.style.display = 'block';
+                passwordInput.style.borderColor = '#ff5252';
+                isValid = false;
+            } else {
+                passwordError.style.display = 'none';
+                passwordInput.style.borderColor = '#0ef';
+            }
+
+            // لو البيانات صحيحة تماماً
+            if (isValid) {
+                alert('تم تسجيل الدخول بنجاح! (يمكنك ربط هذه الخطوة بقاعدة البيانات أو الـ Backend لاحقاً)');
+            }
+        });
+    </script>
+</body>
+</html>
